@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skills-based Job Search</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Skills-based Job Search</h1>
+      <p class="tag">Pick your skills, choose where to look, and search every installed job portal at once.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <!-- ---------------- Controls ---------------- -->
+    <form id="search-form" class="panel controls" autocomplete="off">
+      <section class="field">
+        <label>Your skills</label>
+        <p class="hint">Type a skill and press Enter. Each becomes a search keyword.</p>
+        <div id="skills" class="chips" role="list"></div>
+        <input id="skill-input" class="chip-input" type="text" placeholder="e.g. Python, Kubernetes, SQL…" />
+        <div id="skill-suggestions" class="suggestions"></div>
+      </section>
+
+      <div class="grid2">
+        <section class="field">
+          <label for="location">Location</label>
+          <input id="location" type="text" placeholder="Berlin, Germany · Remote" />
+          <p class="hint">Used by LinkedIn. Danish portals are national.</p>
+        </section>
+        <section class="field">
+          <label for="remote">Workplace</label>
+          <select id="remote">
+            <option value="">Any</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="onsite">On-site</option>
+          </select>
+        </section>
+        <section class="field">
+          <label for="jobage">Posted within</label>
+          <select id="jobage">
+            <option value="">Any time</option>
+            <option value="1">24 hours</option>
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+            <option value="30">30 days</option>
+          </select>
+        </section>
+        <section class="field">
+          <label for="limit">Per portal</label>
+          <select id="limit">
+            <option value="15">15 results</option>
+            <option value="25" selected>25 results</option>
+            <option value="50">50 results</option>
+          </select>
+        </section>
+      </div>
+
+      <section class="field">
+        <label>Portals</label>
+        <div id="portals" class="portals"></div>
+      </section>
+
+      <details class="field advanced">
+        <summary>Advanced: keyword override</summary>
+        <input id="query" type="text" placeholder="Leave blank to build the query from your skills (skill OR skill …)" />
+      </details>
+
+      <button id="submit" type="submit" class="primary">Search jobs</button>
+    </form>
+
+    <!-- ---------------- Results ---------------- -->
+    <section class="panel results">
+      <div id="status" class="status">Add a few skills, then hit <strong>Search jobs</strong>.</div>
+      <div id="portal-summary" class="portal-summary"></div>
+      <div id="results" class="result-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

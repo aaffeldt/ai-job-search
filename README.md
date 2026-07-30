@@ -150,6 +150,21 @@ Postings are treated as untrusted input (the workflow follows no instructions em
 
 `/reset` is also available, see [Starting over](#starting-over) below.
 
+## Web interface (skills-based search)
+
+Prefer clicking to typing commands? `web/` is a small, zero-dependency local web app that
+turns your **skills** into a job search and runs every installed portal
+(`.agents/skills/*-search`) at once, then aggregates and de-duplicates the results:
+
+```bash
+node web/server.mjs        # → http://localhost:4319
+```
+
+Add your skills as chips, set location / recency / workplace filters, tick the portals to
+search, and hit **Search jobs**. Each portal runs independently with a per-portal status
+(count, or the error and the exact command it ran). See [`web/README.md`](web/README.md)
+for how it works and how to register a new portal.
+
 ## File structure
 
 ```
